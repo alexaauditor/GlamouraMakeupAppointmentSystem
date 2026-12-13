@@ -228,6 +228,7 @@ public class AdminMenu {
         }
     }
 
+
     private void updateUserAccount() {
         System.out.println("\n=== UPDATE USER ROLE AND STATUS ===");
 
@@ -382,6 +383,7 @@ public class AdminMenu {
             System.out.println("Unable to update user account.");
         }
     }
+
 
     private void deleteUserAccount() {
         System.out.println("\n=== DELETE USER ACCOUNT ===");

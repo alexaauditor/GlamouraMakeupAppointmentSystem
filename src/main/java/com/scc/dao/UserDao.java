@@ -421,17 +421,14 @@ public class UserDao {
         }
     }
 
+
     public boolean updateUserRoleAndStatus(
             int userId, String newRole, String newStatus) {
-
-        if (newRole == null || newStatus == null) {
-            System.out.println("Role and status cannot be empty.");
-            return false;
-        }
 
         String normalizedRole = newRole.trim().toUpperCase(Locale.ROOT);
         String normalizedStatus = newStatus.trim().toUpperCase(Locale.ROOT);
 
+        // Validate user role
         if (!normalizedRole.equals("ADMIN")
                 && !normalizedRole.equals("CUSTOMER")
                 && !normalizedRole.equals("MAKEUP_ARTIST")) {
@@ -439,8 +436,10 @@ public class UserDao {
             return false;
         }
 
+        // Validate account status
         if (!normalizedStatus.equals("APPROVED")
-                && !normalizedStatus.equals("PENDING")) {
+                && !normalizedStatus.equals("PENDING")
+                && !normalizedStatus.equals("REJECTED")) {
             System.out.println("Invalid account status.");
             return false;
         }
@@ -458,7 +457,6 @@ public class UserDao {
             int rowsUpdated = pstmt.executeUpdate();
 
             if (rowsUpdated > 0) {
-                System.out.println("User account updated successfully!");
                 return true;
             }
 
@@ -472,8 +470,6 @@ public class UserDao {
             return false;
         }
     }
-
-
 
 
     public boolean deleteUser(int userId, int adminId) {
